@@ -1,0 +1,228 @@
+#entry {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #d9e2df;
+  z-index: 1;
+}
+.view img {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  transform-origin: left top;
+  max-width: none;
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+.stage h1 {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+.title {
+  display: inline-block;
+  transform-origin: left center;
+}
+header,
+.work {
+  opacity: 0;
+  position: relative;
+}
+header,
+.work,
+.title {
+  backface-visibility: hidden;
+}
+.enter {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+  display: block;
+  outline-offset: -6px;
+}
+.enter:focus-visible {
+  outline: 2px solid #aa511e;
+}
+.stage.ready .enter {
+  display: none;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .stage.layout {
+    grid-template-areas: 'hd art' 'name art' 'list art';
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 53% 47%;
+    --edge: 4vw;
+  }
+  .stage.layout .art {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .stage.layout h1 {
+    font-size: 7.42vw;
+    padding: 0;
+    margin: 0 var(--edge);
+    text-align: left;
+  }
+  .stage.layout header {
+    min-height: 48px;
+    font-size: clamp(12px, 1.88vw, 17px);
+  }
+  .stage.layout .work {
+    padding: 0 0 4vh;
+  }
+  .stage.layout button {
+    min-height: clamp(40px, 13.2vh, 66px);
+  }
+  .stage.layout .work strong {
+    font-size: clamp(18px, 3.04vw, 30px);
+    width: 37%;
+  }
+  .stage.layout .work span {
+    font-size: clamp(11px, 1.65vw, 16px);
+  }
+  .stage.layout button:after {
+    width: 14px;
+  }
+}
+@media (max-width: 550px) and (max-height: 540px) and (orientation: landscape) {
+  .stage.layout button:after {
+    display: none;
+  }
+  .stage.layout .work strong {
+    width: 33%;
+  }
+}
+.stage.layout .view:after {
+  background: linear-gradient(to top, #04101ccc 0%, #071a2b83 17%, transparent 43%);
+  opacity: var(--shade, 1);
+}
+.stage .view .lake {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: top left;
+  opacity: 0;
+}
+.stage .view .lake.visible {
+  opacity: 1;
+}
+.view .photo {
+  mask-image: linear-gradient(180deg, transparent, black 2.8%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 2.8%);
+}
+/* Keep the artwork fixed during overscroll. Only the scroll track moves. */
+html,
+body {
+  overscroll-behavior-y: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d2435;
+}
+body {
+  position: fixed;
+  inset: 0;
+}
+.journey {
+  --step: 74svh;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  outline: none;
+}
+.journey::-webkit-scrollbar {
+  display: none;
+}
+.stage {
+  left: 0;
+  position: sticky;
+  top: 0;
+  display: grid;
+  isolation: isolate;
+  height: 100%;
+  width: 100%;
+}
+.journey .stage .view,
+.journey .stage .ink-window {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.stage .view {
+  z-index: 0;
+  background: #f6f4ed;
+}
+.stage.ready .title {
+  pointer-events: auto;
+  user-select: text;
+}
+.stage.ready .view img {
+  will-change: auto;
+}
+.stage .view .lighting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #071823;
+  opacity: var(--hold, 0);
+}
+.layout .art {
+  min-height: 0;
+  background: none;
+}
+.runways {
+  z-index: -1;
+  position: relative;
+  height: calc(var(--count) * var(--step));
+}
+.runway {
+  height: var(--step);
+  pointer-events: none;
+}
+.stop {
+  position: absolute;
+  height: 1px;
+  scroll-snap-align: start;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  top: calc(var(--index) * var(--step));
+}
+.stop:last-child {
+  bottom: 0;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey {
+    scroll-behavior: auto;
+  }
+}
+.view:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}

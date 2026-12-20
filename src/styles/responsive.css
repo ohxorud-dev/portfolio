@@ -1,0 +1,152 @@
+/* Fit the index and the longest education entry to the available height. */
+@media (min-width: 481px) and (max-width: 900px) and (min-height: 541px) {
+  .portfolio .stage.layout {
+    grid-template-rows: clamp(56px, 8.6svh, 88px) minmax(0, 0.82fr) minmax(0, 1fr) auto;
+  }
+  .portfolio .stage.layout header {
+    min-height: 0;
+    font-size: clamp(16px, 2.12svh, 21px);
+  }
+  .portfolio .stage.layout h1 {
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    font-size: min(15.3vw, 12.5svh);
+  }
+  .portfolio .stage.layout .art {
+    height: auto;
+    min-height: 0;
+  }
+  .portfolio .stage.layout .work {
+    padding: 0 0 max(2.9svh, env(safe-area-inset-bottom));
+  }
+  .portfolio .stage.layout .tabs .go {
+    min-height: clamp(40px, 5.2svh, 60px);
+  }
+  .portfolio .stage.layout .work .tabs .go strong {
+    font-size: clamp(14px, 2.04svh, 21px);
+  }
+  .portfolio .stage.layout .work .line {
+    min-height: clamp(43px, 8svh, 84px);
+    padding-block: 0.45svh;
+  }
+  .portfolio .stage.layout .work #panel1 .line {
+    min-height: clamp(56px, 10.6svh, 110px);
+  }
+  .portfolio .stage.layout .work .line strong {
+    font-size: clamp(23px, 3.48svh, 39px);
+  }
+  .portfolio .stage.layout .work #panel1 .line strong {
+    font-size: clamp(17px, 2.87svh, 33px);
+  }
+  .portfolio .stage.layout .work .line span,
+  .portfolio .stage.layout .work #panel1 .line span {
+    font-size: clamp(14px, 1.95svh, 23px);
+  }
+  .portfolio .stage.layout .school {
+    min-height: clamp(75px, 15.8svh, 167px);
+    padding-block: 0.9svh;
+    gap: 0.23svh;
+  }
+  .portfolio .stage.layout .school h2 {
+    font-size: clamp(21px, 3.46svh, 37px);
+    line-height: 1.08;
+    margin-bottom: 0.12em;
+  }
+  .portfolio .stage.layout .school p,
+  .portfolio .stage.layout .dates {
+    font-size: clamp(13px, 1.91svh, 21px);
+  }
+  .portfolio .stage.layout .work .school .dates {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (min-width: 640px) and (max-width: 900px) and (min-height: 541px) and (min-aspect-ratio: 4/5) {
+  .portfolio .stage.layout {
+    --edge: 4.5vw;
+    grid-template-areas: 'hd art' 'name art' 'list art';
+    grid-template-columns: 57% 43%;
+    grid-template-rows: clamp(60px, 10.5svh, 92px) minmax(0, 1fr) auto;
+  }
+  .portfolio .stage.layout h1 {
+    text-align: left;
+    margin-inline: var(--edge);
+    font-size: 8.1vw;
+  }
+  .portfolio .stage.layout header {
+    font-size: clamp(15px, 1.98vw, 18px);
+  }
+  .portfolio .stage.layout .view:before {
+    background: linear-gradient(
+      94deg,
+      rgba(247, 245, 238, 0.955),
+      rgba(247, 245, 238, 0.88) 39%,
+      rgba(247, 245, 238, 0.77) 51%,
+      rgba(247, 245, 238, 0.13) 69%,
+      transparent 80%
+    );
+  }
+  .portfolio .stage.layout .view .lighting {
+    background: linear-gradient(180deg, rgba(247, 245, 238, 0.34), transparent 54%);
+  }
+  .portfolio .stage.layout .work {
+    --accent: #8d3819;
+    color: #18212a;
+    padding: 0 0 5.8svh;
+  }
+  .portfolio .stage.layout .work .tabs .go strong {
+    font-size: clamp(12.8px, 1.81vw, 16px);
+  }
+  .portfolio .stage.layout .work .tabs .go {
+    min-height: 44px;
+  }
+  .portfolio .stage.layout .work .tabs .go[aria-pressed='true'] strong,
+  .portfolio .stage.layout .work .tabs .go:after,
+  .portfolio .stage.layout .work a:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+  .portfolio .stage.layout .work .line,
+  .portfolio .stage.layout .school + .school {
+    border-top-color: #17253740;
+  }
+  .portfolio .stage.layout .work .line {
+    gap: 1.35vw;
+    min-height: min(8.5svh, 8.3vw);
+  }
+  .portfolio .stage.layout .work .line strong {
+    font-size: min(4.04vw, 4.58svh);
+    width: 35%;
+  }
+  .portfolio .stage.layout .work #panel1 .line {
+    min-height: min(11.35svh, 11vw);
+  }
+  .portfolio .stage.layout .work #panel1 .line strong {
+    width: 34%;
+    font-size: 2.62vw;
+  }
+  .portfolio .stage.layout .work #panel1 .line span,
+  .portfolio .stage.layout .work .line span,
+  .portfolio .stage.layout .school p,
+  .portfolio .stage.layout .dates {
+    color: #223442;
+    font-size: clamp(13px, 1.84vw, 16px);
+  }
+  .portfolio .stage.layout .work #panel1 .line span {
+    font-size: clamp(12.6px, 1.72vw, 15.5px);
+    line-height: 1.25;
+  }
+  .portfolio .stage.layout .school {
+    min-height: min(17.2svh, 16.6vw);
+    padding-block: 0.8svh;
+  }
+  .portfolio .stage.layout .school h2 {
+    font-size: min(3.55vw, 4.1svh);
+  }
+  .portfolio .stage.layout .work a:hover span {
+    color: #882e14;
+  }
+}
+/* Let the browser rasterize the panorama at the zoomed size on first paint. */
+.stage:not(.ready) .view img {
+  will-change: auto;
+}

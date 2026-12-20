@@ -1,0 +1,260 @@
+.contact {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 32%;
+  transform: translateY(-50%);
+  color: #112733;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(15px, 1.8vw, 44px);
+  opacity: 0;
+  visibility: hidden;
+}
+.contact h2 {
+  font:
+    370 min(11.65vw, 17.5vh)/1 News,
+    Georgia,
+    serif;
+  letter-spacing: -0.066em;
+  margin: 0;
+  white-space: nowrap;
+}
+.contact h2 i {
+  font-weight: 365;
+}
+.contact a {
+  font-size: clamp(17px, 1.53vw, 32px);
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  gap: 0.42em;
+  padding: 0 6px;
+}
+.contact a svg {
+  transition: transform 0.17s;
+}
+.contact a:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+.contact a:focus-visible {
+  outline-offset: 2px;
+}
+.shore .contact {
+  top: 82%;
+  margin: 0 6.2vw;
+  text-align: left;
+  color: #fffaf1;
+  align-items: flex-end;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.shore .contact h2 {
+  font-size: min(10.9vw, 16vh);
+  letter-spacing: -0.062em;
+}
+.shore .contact a {
+  margin-bottom: min(1.8vw, 2.6vh);
+}
+.shore .contact a:hover {
+  color: #fcce9c;
+}
+.shore .contact a:focus-visible {
+  outline-color: #fff;
+}
+.shore .view .depth {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 57%, rgb(4 24 33 / var(--water-opacity, 0.74)) 83%);
+  opacity: var(--far, 0);
+}
+@media (max-aspect-ratio: 1/1) {
+  .contact {
+    top: 34%;
+    gap: 1.8vh;
+  }
+  .contact h2 {
+    font-size: 16.85vw;
+  }
+  .shore .contact {
+    top: 80%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .shore .contact h2 {
+    font-size: 15.5vw;
+  }
+  .shore .contact a {
+    padding: 0;
+  }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .contact {
+    top: 27%;
+    gap: 0;
+  }
+  .contact h2 {
+    font-size: 14.7vh;
+  }
+  .shore .contact {
+    top: 83%;
+  }
+  .shore .contact a {
+    margin-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact a svg {
+    transition: none;
+  }
+}
+.shore .contact {
+  --on-water: #fffaf1;
+  --mist: #e5ebeb;
+  top: 81.5%;
+  align-items: center;
+  gap: 2vw;
+  max-height: 100%;
+}
+.shore .contact h2 {
+  flex: none;
+  padding-top: 0.12em;
+}
+.shore .contact a {
+  font-size: clamp(16px, 1.44vw, 31px);
+  line-height: 1.25;
+  gap: 0.32em;
+  padding: 0;
+  margin: 0;
+  min-height: 44px;
+  letter-spacing: -0.021em;
+  white-space: nowrap;
+  align-self: auto;
+  text-underline-offset: 0.19em;
+}
+.shore .contact a:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.shore .contact a svg {
+  width: 0.88em;
+  height: 0.88em;
+}
+.shore .contact a:is(:hover, :focus-visible, :active) {
+  color: #ffdbb1;
+}
+.shore .contact.direct .details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.shore .contact.direct .details > a {
+  font-size: clamp(19px, 1.96vw, 46px);
+  font-weight: 450;
+  line-height: 1.28;
+  letter-spacing: -0.037em;
+  min-height: clamp(44px, 3.2vw, 80px);
+}
+.shore .contact.direct .details > a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.shore .contact.direct .profiles {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 2.6vw, 65px);
+  color: var(--mist);
+  margin-top: 1.05vh;
+}
+@media (max-aspect-ratio: 1/1) {
+  .shore .contact {
+    top: 79.7%;
+    gap: 1.6vh;
+    align-items: flex-start;
+  }
+  .shore .contact h2 {
+    font-size: min(15.5vw, 11.3vh);
+  }
+  .shore .contact.direct .details > a {
+    font-size: clamp(19px, 4vw, 29px);
+    min-height: clamp(41px, 5vh, 56px);
+  }
+  .shore .contact.direct .profiles {
+    margin-top: 0.9vh;
+    gap: 7vw;
+  }
+  .shore .contact a {
+    font-size: clamp(16px, 3.3vw, 25px);
+  }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  .shore .contact {
+    top: 80%;
+    gap: 1.25vh;
+  }
+}
+@media (max-height: 720px) and (orientation: portrait) {
+  .shore .contact {
+    top: 80.7%;
+    gap: 0.5vh;
+  }
+  .shore .contact h2 {
+    font-size: min(15vw, 9.2vh);
+  }
+  .shore .contact.direct .details > a {
+    min-height: 39px;
+    font-size: 18px;
+  }
+  .shore .contact.direct .profiles {
+    margin-top: 0.4vh;
+  }
+  .shore .contact a {
+    min-height: 40px;
+  }
+}
+@media (orientation: landscape) and (max-height: 575px) {
+  .shore .contact {
+    top: 82%;
+    gap: 1vw;
+  }
+  .shore .contact.direct .profiles {
+    margin: 0;
+    gap: 22px;
+  }
+  .shore .contact a {
+    font-size: clamp(13px, 1.95vw, 17px);
+    min-height: clamp(32px, 9.7vh, 44px);
+  }
+  .shore .contact.direct .details > a {
+    font-size: clamp(15px, 2.12vw, 20px);
+    min-height: clamp(32px, 9.6vh, 44px);
+  }
+}
+@media (orientation: landscape) and (max-width: 780px) and (min-height: 576px) {
+  .shore .contact h2 {
+    font-size: 10.1vw;
+  }
+  .shore .contact.direct .details > a {
+    font-size: 2.95vw;
+  }
+  .shore .contact a {
+    font-size: 2.25vw;
+  }
+}
+@media (orientation: landscape) and (max-width: 585px) {
+  .shore .contact h2 {
+    font-size: min(9.7vw, 14vh);
+  }
+  .shore .contact a {
+    font-size: 12.5px;
+  }
+  .shore .contact.direct .details > a {
+    font-size: 14px;
+  }
+}
+.contact h2 {
+  word-spacing: 0.085em;
+}
